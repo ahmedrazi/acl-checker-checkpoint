@@ -1,0 +1,230 @@
+{
+  "original_rules": [
+    {
+      "num": "1",
+      "name": "Allow Internal DNS",
+      "source": [
+        "10.0.0.0/8"
+      ],
+      "destination": [
+        "8.8.8.8",
+        "8.8.4.4"
+      ],
+      "service": "domain-udp",
+      "action": "accept",
+      "track": "log"
+    },
+    {
+      "num": "2",
+      "name": "Allow Web Browsing",
+      "source": [
+        "192.168.1.0/24"
+      ],
+      "destination": [
+        "0.0.0.0/0"
+      ],
+      "service": "http,https",
+      "action": "accept",
+      "track": "log"
+    },
+    {
+      "num": "3",
+      "name": "Block Tor Exit Nodes",
+      "source": [
+        "0.0.0.0/0"
+      ],
+      "destination": [
+        "185.220.101.0/24"
+      ],
+      "service": "any",
+      "action": "drop",
+      "track": "alert"
+    },
+    {
+      "num": "4",
+      "name": "Allow SSH Admin",
+      "source": [
+        "192.168.100.5"
+      ],
+      "destination": [
+        "192.168.50.0/24"
+      ],
+      "service": "ssh",
+      "action": "accept",
+      "track": "log"
+    },
+    {
+      "num": "5",
+      "name": "Block China IP Range",
+      "source": [
+        "0.0.0.0/0"
+      ],
+      "destination": [
+        "1.0.1.0/24",
+        "1.0.2.0/24"
+      ],
+      "service": "any",
+      "action": "drop",
+      "track": "log"
+    },
+    {
+      "num": "6",
+      "name": "Allow Database",
+      "source": [
+        "172.16.10.0/24"
+      ],
+      "destination": [
+        "172.16.20.100",
+        "172.16.20.101"
+      ],
+      "service": "mysql",
+      "action": "accept",
+      "track": "log"
+    },
+    {
+      "num": "7",
+      "name": "Block Most Internet",
+      "source": [
+        "0.0.0.0/0"
+      ],
+      "destination": [
+        "0.0.0.0/0"
+      ],
+      "service": "any",
+      "action": "drop",
+      "track": "log"
+    }
+  ],
+  "source_summary_24": {
+    "10.0.0.0/24": [
+      "10.0.0.0/8"
+    ],
+    "192.168.1.0/24": [
+      "192.168.1.0/24"
+    ],
+    "0.0.0.0/24": [
+      "0.0.0.0/0"
+    ],
+    "192.168.100.0/24": [
+      "192.168.100.5"
+    ],
+    "172.16.10.0/24": [
+      "172.16.10.0/24"
+    ]
+  },
+  "destination_summary_24": {
+    "8.8.8.0/24": [
+      "8.8.8.8"
+    ],
+    "8.8.4.0/24": [
+      "8.8.4.4"
+    ],
+    "0.0.0.0/24": [
+      "0.0.0.0/0"
+    ],
+    "185.220.101.0/24": [
+      "185.220.101.0/24"
+    ],
+    "192.168.50.0/24": [
+      "192.168.50.0/24"
+    ],
+    "1.0.1.0/24": [
+      "1.0.1.0/24"
+    ],
+    "1.0.2.0/24": [
+      "1.0.2.0/24"
+    ],
+    "172.16.20.0/24": [
+      "172.16.20.100",
+      "172.16.20.101"
+    ]
+  },
+  "block_internet_rules": [
+    {
+      "rule": 1,
+      "name": "Allow Private Network 10.0.0.0/8",
+      "source": "any",
+      "destination": "10.0.0.0/8",
+      "service": "any",
+      "action": "accept",
+      "track": "none",
+      "comment": "RFC 1918 - Private network"
+    },
+    {
+      "rule": 2,
+      "name": "Allow Private Network 172.16.0.0/12",
+      "source": "any",
+      "destination": "172.16.0.0/12",
+      "service": "any",
+      "action": "accept",
+      "track": "none",
+      "comment": "RFC 1918 - Private network"
+    },
+    {
+      "rule": 3,
+      "name": "Allow Private Network 192.168.0.0/16",
+      "source": "any",
+      "destination": "192.168.0.0/16",
+      "service": "any",
+      "action": "accept",
+      "track": "none",
+      "comment": "RFC 1918 - Private network"
+    },
+    {
+      "rule": 4,
+      "name": "Allow Special 127.0.0.0/8",
+      "source": "any",
+      "destination": "127.0.0.0/8",
+      "service": "any",
+      "action": "accept",
+      "track": "none",
+      "comment": "Special use addresses"
+    },
+    {
+      "rule": 5,
+      "name": "Allow Special 169.254.0.0/16",
+      "source": "any",
+      "destination": "169.254.0.0/16",
+      "service": "any",
+      "action": "accept",
+      "track": "none",
+      "comment": "Special use addresses"
+    },
+    {
+      "rule": 6,
+      "name": "Allow DNS Service 8.8.8.0/24",
+      "source": "any",
+      "destination": "8.8.8.0/24",
+      "service": "domain-udp,domain-tcp",
+      "action": "accept",
+      "track": "log",
+      "comment": "Public DNS services"
+    },
+    {
+      "rule": 7,
+      "name": "Allow DNS Service 1.1.1.0/24",
+      "source": "any",
+      "destination": "1.1.1.0/24",
+      "service": "domain-udp,domain-tcp",
+      "action": "accept",
+      "track": "log",
+      "comment": "Public DNS services"
+    },
+    {
+      "rule": 8,
+      "name": "Block All Internet Traffic",
+      "source": "any",
+      "destination": "0.0.0.0/0",
+      "service": "any",
+      "action": "drop",
+      "track": "alert",
+      "comment": "Default deny - blocks most of the internet"
+    }
+  ],
+  "statistics": {
+    "total_rules": 7,
+    "unique_source_24_networks": 5,
+    "unique_dest_24_networks": 8,
+    "total_block_rules": 8
+  }
+}

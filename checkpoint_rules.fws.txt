@@ -1,0 +1,9 @@
+# Check Point Firewall Rules
+# Format: num|name|source|destination|service|action|track
+1|Allow Internal DNS|10.0.0.0/8|8.8.8.8,8.8.4.4|domain-udp|accept|log
+2|Allow Web Browsing|192.168.1.0/24|0.0.0.0/0|http,https|accept|log
+3|Block Tor Exit Nodes|any|185.220.101.0/24|any|drop|alert
+4|Allow SSH Admin|192.168.100.5|192.168.50.0/24|ssh|accept|log
+5|Block China IP Range|any|1.0.1.0/24,1.0.2.0/24|any|drop|log
+6|Allow Database|172.16.10.0/24|172.16.20.100,172.16.20.101|mysql|accept|log
+7|Block Most Internet|any|0.0.0.0/0|any|drop|log
